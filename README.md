@@ -1,3 +1,3 @@
 # Lazarus Capital
 
-Sitio web estático (HTML + CSS, sin dependencias). Abrir `index.html` o publicar con GitHub Pages.
+Landing page estático (un solo `index.html`). Publicable con GitHub Pages.
