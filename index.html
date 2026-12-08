@@ -15,6 +15,7 @@
       --paper: #e9e5dd;
       --ink: #24211d;
       --quiet: #7a7368;
+      --ratio: 2217 / 1578;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { background: var(--paper); }
@@ -97,11 +98,11 @@
       line-height: 1.5;
     }
     @media (max-width: 760px) {
-      body { padding: 0 24px 28px; grid-template-rows: auto auto auto auto; grid-template-columns: minmax(0, 1fr); }
+      body { padding: 28px 24px 32px; grid-template-rows: auto auto auto auto; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      header { padding-bottom: 64px; }
       main p { font-size: 21px; }
-      .plate { position: static; order: -1; height: 56svh; width: auto; margin: 0 -24px; border-left: 0; border-bottom: 1px solid var(--ink); background-position: 78% center; }
-      header { padding: 24px 0 36px; }
-      main { padding-bottom: 48px; }
+      main { padding-bottom: 40px; }
+      .plate { position: static; width: auto; height: auto; aspect-ratio: var(--ratio); border-left: 0; background-size: 100% 100%; margin-bottom: 40px; }
     }
   </style>
 </head>
