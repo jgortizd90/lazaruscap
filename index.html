@@ -5,58 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lazarus Capital</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#e9e5dd">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --paper: #e9e5dd;
+      --ink: #24211d;
+      --quiet: #7a7368;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html { background: var(--paper); }
     body {
-      font-family: "EB Garamond", Georgia, "Times New Roman", serif;
-      background: #fbfaf7;
-      color: #1a1a1a;
-      display: flex;
-      flex-direction: column;
+      font-family: "Newsreader", Georgia, serif;
+      color: var(--ink);
+      background: var(--paper);
       min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 40px 48px;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    main {
-      flex: 1;
+    /* fine paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+    .small {
+      font-size: 13px;
+      letter-spacing: .02em;
+      font-variant-numeric: oldstyle-nums;
+    }
+    header, footer {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 9vw;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
     }
-    h1 {
-      font-weight: 400;
-      font-size: 15px;
-      letter-spacing: .42em;
+    .mark {
+      font-size: 13px;
+      letter-spacing: .32em;
       text-transform: uppercase;
+      font-weight: 400;
     }
-    .rule { width: 28px; height: 1px; background: #1a1a1a; margin: 28px 0; }
-    p { font-size: 17px; line-height: 1.7; color: #4a4a4a; max-width: 480px; }
-    a { color: #1a1a1a; text-decoration: none; border-bottom: 1px solid #c8c4bb; transition: border-color .2s; }
-    a:hover { border-color: #1a1a1a; }
-    .contact { margin-top: 28px; }
-    footer {
-      padding: 0 9vw 36px;
-      font-size: 11px;
-      line-height: 1.6;
-      color: #9a968e;
-      max-width: calc(9vw + 640px);
+    .place { color: var(--quiet); }
+    main {
+      display: flex;
+      align-items: center;
+    }
+    main p {
+      font-weight: 300;
+      font-size: clamp(22px, 2.15vw, 30px);
+      line-height: 1.42;
+      letter-spacing: -.005em;
+      max-width: 23em;
+      margin-left: 22%;
+      font-optical-sizing: auto;
+    }
+    footer { align-items: flex-end; }
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      background-image: linear-gradient(var(--ink), var(--ink));
+      background-size: 0 1px;
+      background-position: 0 100%;
+      background-repeat: no-repeat;
+      transition: background-size .35s ease;
+    }
+    a:hover { background-size: 100% 1px; }
+    .legal {
+      color: var(--quiet);
+      max-width: 34em;
+      text-align: right;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    @media (max-width: 760px) {
+      body { padding: 28px 24px; }
+      main p { margin-left: 0; font-size: 21px; }
+      footer { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .legal { text-align: left; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <span class="mark">Lazarus Capital</span>
+    <span class="small place">Mexico City</span>
+  </header>
+
   <main>
-    <h1>Lazarus Capital</h1>
-    <div class="rule"></div>
     <p>Lazarus Capital is an investment firm based in Mexico City, focused on manufacturing businesses. We specialize in turnarounds and complex situations, working alongside management teams to restore operations, unlock value, and build resilient companies for the long term.</p>
-    <p class="contact"><a href="mailto:contacto@lazaruscap.com">contacto@lazaruscap.com</a></p>
   </main>
+
   <footer>
-    This website is for informational purposes only and does not constitute an offer to sell, or a solicitation of an offer to buy, any security or investment product.
+    <a class="small" href="mailto:contacto@lazaruscap.com">contacto@lazaruscap.com</a>
+    <span class="legal">This website is for informational purposes only and does not constitute an offer to sell, or a solicitation of an offer to buy, any security or investment product.</span>
   </footer>
 </body>
 </html>
