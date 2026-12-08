@@ -35,6 +35,7 @@
       content: "";
       position: fixed;
       inset: 0;
+      z-index: 2;
       pointer-events: none;
       opacity: .22;
       mix-blend-mode: multiply;
@@ -43,14 +44,16 @@
 
     .plate {
       position: fixed;
-      top: 0; right: 0; bottom: 0;
-      width: 50vw;
-      background: url("img/lazarus.jpg") center 30% / cover no-repeat;
-      mix-blend-mode: multiply;
-      opacity: .78;
-      filter: sepia(.25) contrast(1.05);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%);
-              mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+      top: 50%; right: 4vw;
+      transform: translateY(-50%);
+      width: 46vw;
+      aspect-ratio: 1478 / 1052;
+      background: url("img/foundry.jpg") center / cover no-repeat;
+      opacity: .8;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+              mask-composite: intersect;
       pointer-events: none;
     }
     header, main, footer { position: relative; z-index: 1; }
@@ -104,13 +107,13 @@
     @media (max-width: 760px) {
       body { padding: 28px 24px; }
       main p { font-size: 21px; }
-      .plate { width: 100vw; opacity: .16; -webkit-mask-image: none; mask-image: none; }
+      body { grid-template-rows: auto 1fr auto auto; grid-template-columns: minmax(0, 1fr); }
+      .plate { position: static; transform: none; width: auto; margin: 8px -24px 28px; opacity: .7; }
       .legal { width: auto; }
     }
   </style>
 </head>
 <body>
-  <div class="plate" aria-hidden="true"></div>
   <header>
     <span class="mark">Lazarus Capital</span>
   </header>
@@ -118,6 +121,8 @@
   <main>
     <p>Lazarus Capital is an investment firm based in Mexico City, focused on manufacturing businesses. We specialize in turnarounds and complex situations, working alongside management teams to restore operations, unlock value, and build resilient companies for the long term.</p>
   </main>
+
+  <div class="plate" aria-hidden="true"></div>
 
   <footer>
     <a class="small" href="mailto:contacto@lazaruscap.com">contacto@lazaruscap.com</a>
